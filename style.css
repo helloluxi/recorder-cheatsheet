@@ -1,0 +1,276 @@
+:root {
+  --bg: #1a1410;
+  --panel: #221b15;
+  --panel-2: #2a2118;
+  --line: #3a2e22;
+  --text: #ece5d8;
+  --muted: #9c9181;
+  --accent: #c5903f;
+  --paper: #f1e8d3;
+  --paper-2: #e7dcc5;
+  --ink: #211a12;
+  --diagram: #74644e;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, select { font: inherit; }
+button:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  padding: 12px max(18px, calc((100vw - 1180px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: rgba(26, 20, 16, .95);
+  backdrop-filter: blur(12px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font: italic 600 19px "EB Garamond", Georgia, serif;
+  text-decoration: none;
+}
+.brand span { color: var(--accent); font-style: normal; }
+.topbar p {
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+main {
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 34px 0 64px;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 420px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+}
+.tools label {
+  padding-left: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.tools select {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 34px 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 13px;
+}
+.chart-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.chart-meta p { margin: 0; }
+.legend { display: flex; gap: 14px; }
+.legend span { display: flex; align-items: center; gap: 5px; }
+.legend-hole {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+.legend-hole.closed { border-color: var(--accent); background: var(--accent); }
+.legend-hole.half { border-color: var(--accent); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.legend-hole.pinched { border-color: var(--accent); background: conic-gradient(transparent 0 25%, var(--accent) 25%); }
+
+.chart { display: flex; flex-direction: column; gap: 26px; }
+.octave-band { min-width: 0; }
+.octave-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 0 0 8px 2px;
+}
+.octave-heading h2 {
+  margin: 0;
+  font: 600 16px "EB Garamond", Georgia, serif;
+}
+.octave-heading span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .1em;
+}
+.octave-row {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 5px;
+}
+.octave-band:last-child .octave-row {
+  grid-template-columns: repeat(var(--columns), calc((100% - 55px) / 12));
+}
+.note-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 232px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  animation: card-in .24s both;
+}
+.note-card::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border-width: 0 0 17px 17px;
+  border-style: solid;
+  border-color: transparent transparent rgba(33, 26, 18, .06) transparent;
+  content: "";
+}
+.note-identity {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-height: 49px;
+  padding: 8px 4px;
+  border-bottom: 1px solid rgba(33, 26, 18, .13);
+  background: var(--paper-2);
+}
+.note-name {
+  font: 600 clamp(24px, 2.3vw, 31px)/1 "EB Garamond", Georgia, serif;
+  white-space: nowrap;
+}
+.note-name sup {
+  margin-left: 1px;
+  font: 650 10px -apple-system, sans-serif;
+  vertical-align: super;
+}
+.note-alt {
+  color: var(--diagram);
+  font-size: 8px;
+  font-weight: 750;
+  letter-spacing: .03em;
+}
+.fingering {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: 7px 1px 5px;
+}
+.recorder-svg {
+  display: block;
+  width: 62px;
+  height: 168px;
+  overflow: visible;
+}
+.recorder-body {
+  fill: rgba(255, 255, 255, .16);
+  stroke: var(--diagram);
+  stroke-width: 1.4;
+}
+.recorder-detail {
+  fill: none;
+  stroke: var(--diagram);
+  stroke-width: 1.15;
+}
+.tone-hole {
+  fill: var(--paper);
+  stroke: var(--diagram);
+  stroke-width: 1.4;
+}
+.tone-hole.covered { fill: var(--accent); stroke: var(--accent); }
+.tone-half-a { fill: var(--accent); }
+.thumb-guide { stroke: rgba(116, 100, 78, .46); stroke-width: 1; }
+.hand-divider { stroke: rgba(116, 100, 78, .42); stroke-width: .9; }
+.bell-cover { fill: none; stroke: var(--diagram); stroke-width: 1.2; }
+.bell-cover.covered { fill: var(--accent); stroke: var(--accent); }
+
+footer {
+  width: min(1180px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 19px 0 30px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  text-align: right;
+}
+footer a { color: var(--muted); text-underline-offset: 3px; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@media (hover: hover) {
+  .note-card { transition: transform .16s ease, background .16s ease; }
+  .note-card:hover { z-index: 2; transform: translateY(-2px); background: #f7edd8; }
+}
+@media (max-width: 760px) {
+  main { padding-top: 24px; }
+  .chart-meta { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; }
+  .octave-row {
+    grid-template-columns: repeat(var(--columns), 92px);
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x proximity;
+    scrollbar-color: var(--line) transparent;
+  }
+  .octave-band:last-child .octave-row { grid-template-columns: repeat(var(--columns), 92px); }
+  .note-card { scroll-snap-align: start; }
+}
+@media (max-width: 460px) {
+  .topbar p { font-size: 8px; }
+  .tools { max-width: none; }
+  .legend { gap: 9px; }
+  .legend span { gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
